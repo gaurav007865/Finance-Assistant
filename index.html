@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinanceAI Pro - Personal Finance Assistant</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="logo">
+                <i class="fas fa-chart-line"></i>
+                <span>FinanceAI Pro</span>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item active" data-section="dashboard">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Dashboard</span>
+                </li>
+                <li class="nav-item" data-section="transactions">
+                    <i class="fas fa-exchange-alt"></i>
+                    <span>Transactions</span>
+                </li>
+                <li class="nav-item" data-section="budget">
+                    <i class="fas fa-wallet"></i>
+                    <span>Budget</span>
+                </li>
+                <li class="nav-item" data-section="investments">
+                    <i class="fas fa-chart-pie"></i>
+                    <span>Investments</span>
+                </li>
+                <li class="nav-item" data-section="ai-predictions">
+                    <i class="fas fa-brain"></i>
+                    <span>AI Predictions</span>
+                </li>
+                <li class="nav-item" data-section="goals">
+                    <i class="fas fa-bullseye"></i>
+                    <span>Financial Goals</span>
+                </li>
+                <li class="nav-item" data-section="analytics">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Analytics</span>
+                </li>
+                <li class="nav-item" data-section="bills">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>Bill Reminders</span>
+                </li>
+                <li class="nav-item" data-section="challenges">
+                    <i class="fas fa-trophy"></i>
+                    <span>Savings Challenges</span>
+                </li>
+                <li class="nav-item" data-section="reports">
+                    <i class="fas fa-file-alt"></i>
+                    <span>Reports</span>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-left">
+                    <h1 id="page-title">Dashboard</h1>
+                    <p id="page-subtitle">Welcome back! Here's your financial overview</p>
+                </div>
+                <div class="header-right">
+                    <div class="user-profile">
+                        <div class="profile-img">GK</div>
+                        <span>Gaurav K</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="content-section active">
+                <div class="stats-grid">
+                    <div class="stat-card primary">
+                        <div class="stat-icon">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Total Balance</h3>
+                            <p class="stat-value" id="total-balance">$0.00</p>
+                            <span class="stat-change positive">+2.5% from last month</span>
+                        </div>
+                    </div>
+                    <div class="stat-card success">
+                        <div class="stat-icon">
+                            <i class="fas fa-arrow-up"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Monthly Income</h3>
+                            <p class="stat-value" id="monthly-income">$0.00</p>
+                            <span class="stat-change positive">+5.2% from last month</span>
+                        </div>
+                    </div>
+                    <div class="stat-card warning">
+                        <div class="stat-icon">
+                            <i class="fas fa-arrow-down"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Monthly Expenses</h3>
+                            <p class="stat-value" id="monthly-expenses">$0.00</p>
+                            <span class="stat-change negative">+3.1% from last month</span>
+                        </div>
+                    </div>
+                    <div class="stat-card info">
+                        <div class="stat-icon">
+                            <i class="fas fa-piggy-bank"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Savings</h3>
+                            <p class="stat-value" id="savings">$0.00</p>
+                            <span class="stat-change positive">+8.7% from last month</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="news-container">
+                        <div class="news-header">
+                            <h3><i class="fas fa-newspaper"></i> Live Financial News</h3>
+                            <div class="news-controls">
+                                <div class="news-categories">
+                                    <button class="news-cat-btn active" data-category="all">All News</button>
+                                    <button class="news-cat-btn" data-category="markets">Markets</button>
+                                    <button class="news-cat-btn" data-category="economy">Economy</button>
+                                    <button class="news-cat-btn" data-category="crypto">Crypto</button>
+                                    <button class="news-cat-btn" data-category="tech">Tech</button>
+                                </div>
+                            <button class="refresh-news-btn" id="refresh-news">
+                                    <i class="fas fa-sync-alt"></i> Refresh News
+                            </button>
+                        </div>
+                        </div>
+                        
+                        <!-- Live News Ticker -->
+                        <div class="news-ticker" id="news-ticker">
+                            <div class="ticker-label">
+                                <i class="fas fa-broadcast-tower"></i>
+                                <span>LIVE</span>
+                            </div>
+                            <div class="ticker-content" id="ticker-content">
+                                Loading breaking news...
+                            </div>
+                        </div>
+
+                        <!-- Featured News -->
+                        <div class="featured-news" id="featured-news">
+                            <div class="featured-header">
+                                <h4><i class="fas fa-star"></i> Breaking News</h4>
+                                <span class="news-timestamp" id="news-timestamp">Just now</span>
+                            </div>
+                            <div class="featured-content" id="featured-content">
+                                <div class="loading-news">
+                                    <i class="fas fa-spinner fa-spin"></i>
+                                    <p>Loading latest financial news...</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- News Grid -->
+                        <div class="news-grid" id="news-grid">
+                            <!-- News items will be populated here -->
+                        </div>
+
+                        <!-- Market Summary with Real-time Updates -->
+                        <div class="market-summary">
+                            <div class="market-header">
+                                <h4><i class="fas fa-chart-bar"></i> Live Market Summary</h4>
+                                <div class="market-controls">
+                                    <span class="market-status" id="market-status">Market Open</span>
+                                    <button class="refresh-market-btn" id="refresh-market">
+                                        <i class="fas fa-sync-alt"></i>
+                                    </button>
+                        </div>
+                    </div>
+                            <div class="market-indices" id="market-indices">
+                                <div class="loading-market">
+                                    <i class="fas fa-spinner fa-spin"></i>
+                                    <p>Loading market data...</p>
+                                </div>
+                            </div>
+                            
+                            <!-- Market Sentiment -->
+                            <div class="market-sentiment" id="market-sentiment">
+                                <div class="sentiment-header">
+                                    <h5><i class="fas fa-brain"></i> Market Sentiment</h5>
+                                    <span class="sentiment-score" id="sentiment-score">Neutral</span>
+                                </div>
+                                <div class="sentiment-bar">
+                                    <div class="sentiment-fill" id="sentiment-fill"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="recent-transactions">
+                        <h3>Recent Transactions</h3>
+                        <div id="transaction-list"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Transactions Section -->
+            <section id="transactions" class="content-section">
+                <div class="section-header">
+                    <h2>Transactions</h2>
+                    <button class="btn-primary" id="add-transaction-btn">
+                        <i class="fas fa-plus"></i> Add Transaction
+                    </button>
+                </div>
+                <div class="transaction-filters">
+                    <input type="text" id="search-transactions" placeholder="Search transactions...">
+                    <select id="category-filter">
+                        <option value="">All Categories</option>
+                        <option value="food">Food & Dining</option>
+                        <option value="transport">Transportation</option>
+                        <option value="shopping">Shopping</option>
+                        <option value="bills">Bills & Utilities</option>
+                        <option value="entertainment">Entertainment</option>
+                        <option value="income">Income</option>
+                    </select>
+                </div>
+                <div class="transactions-table" id="transactions-table"></div>
+            </section>
+
+            <!-- Budget Section -->
+            <section id="budget" class="content-section">
+                <div class="section-header">
+                    <h2>Budget Planning</h2>
+                    <button class="btn-primary" id="create-budget-btn">
+                        <i class="fas fa-plus"></i> Create Budget
+                    </button>
+                </div>
+                <div class="budget-stats" id="budget-stats"></div>
+                <div class="budget-overview" id="budget-overview"></div>
+                <div class="budget-alerts" id="budget-alerts"></div>
+            </section>
+
+            <!-- Investments Section -->
+            <section id="investments" class="content-section">
+                <div class="section-header">
+                    <h2>Investment Portfolio</h2>
+                    <button class="btn-primary" id="add-investment-btn">
+                        <i class="fas fa-plus"></i> Add Investment
+                    </button>
+                </div>
+                
+                <!-- Investment Categories Tabs -->
+                <div class="investment-tabs">
+                    <button class="tab-btn active" data-tab="all">All Investments</button>
+                    <button class="tab-btn" data-tab="savings">Savings & Deposits</button>
+                    <button class="tab-btn" data-tab="market">Market Investments</button>
+                    <button class="tab-btn" data-tab="insurance">Insurance & Pension</button>
+                </div>
+                
+                <div class="investments-grid" id="investments-grid"></div>
+                
+                <!-- Savings Summary -->
+                <div class="savings-summary" id="savings-summary">
+                    <h3><i class="fas fa-piggy-bank"></i> Savings Overview</h3>
+                    <div class="savings-stats">
+                        <div class="savings-stat">
+                            <span class="stat-label">Total Savings</span>
+                            <span class="stat-value" id="total-savings">$0.00</span>
+                        </div>
+                        <div class="savings-stat">
+                            <span class="stat-label">Monthly Interest</span>
+                            <span class="stat-value" id="monthly-interest">$0.00</span>
+                        </div>
+                        <div class="savings-stat">
+                            <span class="stat-label">Annual Growth</span>
+                            <span class="stat-value" id="annual-growth">0%</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- AI Predictions Section -->
+            <section id="ai-predictions" class="content-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-brain"></i> AI Financial Intelligence</h2>
+                    <div class="prediction-controls">
+                        <select id="prediction-timeframe">
+                            <option value="today">Today</option>
+                            <option value="week">This Week</option>
+                            <option value="month" selected>This Month</option>
+                            <option value="quarter">This Quarter</option>
+                            <option value="year">This Year</option>
+                        </select>
+                    <button class="btn-primary" id="generate-predictions-btn">
+                            <i class="fas fa-magic"></i> Generate Live Predictions
+                    </button>
+                </div>
+                    </div>
+
+                <!-- Real-time Market Status -->
+                <div class="market-status" id="market-status">
+                    <div class="status-card market-open">
+                        <i class="fas fa-chart-line"></i>
+                        <div class="status-info">
+                            <h4>Market Status</h4>
+                            <span class="status-text">Loading...</span>
+                    </div>
+                    </div>
+                    <div class="status-card portfolio-status">
+                        <i class="fas fa-wallet"></i>
+                        <div class="status-info">
+                            <h4>Portfolio Status</h4>
+                            <span class="status-text">Analyzing...</span>
+                        </div>
+                    </div>
+                    <div class="status-card ai-status">
+                        <i class="fas fa-robot"></i>
+                        <div class="status-info">
+                            <h4>AI Status</h4>
+                            <span class="status-text">Ready</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live Predictions Grid -->
+                <div class="predictions-grid" id="predictions-grid">
+                    <!-- Profit/Loss Prediction -->
+                    <div class="prediction-card profit-loss-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-chart-area"></i> Profit/Loss Forecast</h3>
+                            <span class="prediction-badge" id="pl-badge">Today</span>
+                        </div>
+                        <div class="prediction-content">
+                            <div class="prediction-chart" id="profit-loss-chart">
+                                <div class="chart-placeholder">
+                                    <i class="fas fa-chart-line"></i>
+                                    <p>Click Generate to see predictions</p>
+                                </div>
+                            </div>
+                            <div class="prediction-stats">
+                                <div class="stat-item">
+                                    <span class="stat-label">Expected P&L</span>
+                                    <span class="stat-value" id="expected-pl">$0.00</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">Confidence</span>
+                                    <span class="stat-value" id="pl-confidence">0%</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">Risk Level</span>
+                                    <span class="stat-value" id="risk-level">Low</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Investment Performance -->
+                    <div class="prediction-card investment-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-rocket"></i> Investment Performance</h3>
+                            <span class="prediction-badge" id="inv-badge">Monthly</span>
+                        </div>
+                        <div class="prediction-content">
+                            <div class="prediction-chart" id="investment-performance-chart">
+                                <div class="chart-placeholder">
+                                    <i class="fas fa-chart-bar"></i>
+                                    <p>AI analysis pending</p>
+                                </div>
+                            </div>
+                            <div class="prediction-stats">
+                                <div class="stat-item">
+                                    <span class="stat-label">Growth Rate</span>
+                                    <span class="stat-value" id="growth-rate">0%</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">Top Performer</span>
+                                    <span class="stat-value" id="top-performer">-</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">Recommendation</span>
+                                    <span class="stat-value" id="recommendation">Hold</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Expense Prediction -->
+                    <div class="prediction-card expense-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-coins"></i> Expense Prediction</h3>
+                            <span class="prediction-badge" id="exp-badge">Monthly</span>
+                        </div>
+                        <div class="prediction-content">
+                            <div class="prediction-chart" id="expense-prediction-chart">
+                                <div class="chart-placeholder">
+                                    <i class="fas fa-chart-pie"></i>
+                                    <p>Generate predictions</p>
+                                </div>
+                            </div>
+                            <div class="prediction-stats">
+                                <div class="stat-item">
+                                    <span class="stat-label">Expected Spend</span>
+                                    <span class="stat-value" id="expected-spend">$0.00</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">Savings Potential</span>
+                                    <span class="stat-value" id="savings-potential">$0.00</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">Alert</span>
+                                    <span class="stat-value" id="expense-alert">None</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- AI Insights -->
+                    <div class="prediction-card insights-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-lightbulb"></i> AI Insights</h3>
+                            <span class="prediction-badge" id="insights-badge">Live</span>
+                        </div>
+                        <div class="prediction-content">
+                            <div class="insights-container" id="insights-container">
+                                <div class="insight-item">
+                                    <i class="fas fa-info-circle"></i>
+                                    <p>Click Generate to get personalized AI insights</p>
+                                </div>
+                            </div>
+                            <div class="action-buttons">
+                                <button class="btn-secondary" id="optimize-btn">
+                                    <i class="fas fa-cogs"></i> Optimize Portfolio
+                                </button>
+                                <button class="btn-secondary" id="risk-analysis-btn">
+                                    <i class="fas fa-shield-alt"></i> Risk Analysis
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Prediction Timeline -->
+                <div class="prediction-timeline" id="prediction-timeline">
+                    <h3><i class="fas fa-clock"></i> Prediction Timeline</h3>
+                    <div class="timeline-container" id="timeline-container">
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-content">
+                                <h4>Short Term (1-3 months)</h4>
+                                <p>Loading predictions...</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-content">
+                                <h4>Medium Term (3-12 months)</h4>
+                                <p>AI analysis in progress...</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-content">
+                                <h4>Long Term (1-5 years)</h4>
+                                <p>Generating forecasts...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Financial Goals Section -->
+            <section id="goals" class="content-section">
+                <div class="section-header">
+                    <h2>Financial Goals</h2>
+                    <button class="btn-primary" id="add-goal-btn">
+                        <i class="fas fa-plus"></i> Set New Goal
+                    </button>
+                </div>
+                <div class="goals-stats" id="goals-stats"></div>
+                <div class="goals-grid" id="goals-grid"></div>
+            </section>
+
+            <!-- Analytics Section -->
+            <section id="analytics" class="content-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-chart-line"></i> Financial Analytics & Real-time P&L</h2>
+                    <div class="analytics-controls">
+                        <select id="analytics-period">
+                            <option value="today">Today</option>
+                            <option value="week">This Week</option>
+                            <option value="month" selected>This Month</option>
+                            <option value="quarter">This Quarter</option>
+                            <option value="year">This Year</option>
+                            <option value="custom">Custom Range</option>
+                        </select>
+                        <div class="date-range" id="date-range" style="display: none;">
+                            <input type="date" id="start-date" placeholder="Start Date">
+                            <input type="date" id="end-date" placeholder="End Date">
+                        </div>
+                        <button class="btn-primary" id="refresh-analytics-btn">
+                            <i class="fas fa-sync-alt"></i> Refresh
+                        </button>
+                        <button class="btn-primary" id="export-data-btn">
+                            <i class="fas fa-download"></i> Export
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Real-time P&L Dashboard -->
+                <div class="pl-dashboard" id="pl-dashboard">
+                    <div class="pl-header">
+                        <h3><i class="fas fa-chart-area"></i> Live Profit & Loss Tracker</h3>
+                        <div class="pl-timer">
+                            <i class="fas fa-clock"></i>
+                            <span id="last-update">Last updated: Just now</span>
+                        </div>
+                    </div>
+                    <div class="pl-metrics">
+                        <div class="pl-metric profit">
+                            <div class="metric-icon">
+                                <i class="fas fa-arrow-up"></i>
+                            </div>
+                            <div class="metric-content">
+                                <span class="metric-label">Total Profit</span>
+                                <span class="metric-value" id="total-profit">$0.00</span>
+                                <span class="metric-change" id="profit-change">+0.00%</span>
+                            </div>
+                        </div>
+                        <div class="pl-metric loss">
+                            <div class="metric-icon">
+                                <i class="fas fa-arrow-down"></i>
+                            </div>
+                            <div class="metric-content">
+                                <span class="metric-label">Total Loss</span>
+                                <span class="metric-value" id="total-loss">$0.00</span>
+                                <span class="metric-change" id="loss-change">+0.00%</span>
+                            </div>
+                        </div>
+                        <div class="pl-metric net">
+                            <div class="metric-icon">
+                                <i class="fas fa-balance-scale"></i>
+                            </div>
+                            <div class="metric-content">
+                                <span class="metric-label">Net P&L</span>
+                                <span class="metric-value" id="net-pl">$0.00</span>
+                                <span class="metric-change" id="net-change">+0.00%</span>
+                            </div>
+                        </div>
+                        <div class="pl-metric roi">
+                            <div class="metric-icon">
+                                <i class="fas fa-percentage"></i>
+                            </div>
+                            <div class="metric-content">
+                                <span class="metric-label">ROI</span>
+                                <span class="metric-value" id="roi">0.00%</span>
+                                <span class="metric-change" id="roi-change">+0.00%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Advanced Analytics Grid -->
+                <div class="analytics-grid">
+                    <!-- Category Breakdown with P&L -->
+                    <div class="analytics-card category-card">
+                        <div class="card-header">
+                        <h3><i class="fas fa-chart-pie"></i> Category Breakdown</h3>
+                            <div class="card-actions">
+                                <button class="btn-icon" id="category-view-toggle">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button class="btn-icon" id="category-sort">
+                                    <i class="fas fa-sort"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="categoryChart"></canvas>
+                        </div>
+                        <div class="category-stats" id="category-stats">
+                            <div class="category-stat">
+                                <span class="stat-label">Top Category</span>
+                                <span class="stat-value">-</span>
+                    </div>
+                            <div class="category-stat">
+                                <span class="stat-label">Total Spent</span>
+                                <span class="stat-value">$0.00</span>
+                            </div>
+                            <div class="category-stat">
+                                <span class="stat-label">Avg per Category</span>
+                                <span class="stat-value">$0.00</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Spending Trends with P&L -->
+                    <div class="analytics-card trend-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-chart-line"></i> Spending & P&L Trends</h3>
+                            <div class="trend-controls">
+                                <button class="btn-sm active" data-trend="spending">Spending</button>
+                                <button class="btn-sm" data-trend="profit">Profit</button>
+                                <button class="btn-sm" data-trend="combined">Combined</button>
+                            </div>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="trendChart"></canvas>
+                        </div>
+                        <div class="trend-stats" id="trend-stats">
+                            <div class="trend-stat">
+                                <span class="stat-label">Trend</span>
+                                <span class="stat-value">-</span>
+                    </div>
+                            <div class="trend-stat">
+                                <span class="stat-label">Peak</span>
+                                <span class="stat-value">$0.00</span>
+                            </div>
+                            <div class="trend-stat">
+                                <span class="stat-label">Lowest</span>
+                                <span class="stat-value">$0.00</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Weekly Analysis with P&L -->
+                    <div class="analytics-card weekly-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-calendar-week"></i> Weekly P&L Analysis</h3>
+                            <div class="week-selector">
+                                <button class="btn-sm" id="prev-week">
+                                    <i class="fas fa-chevron-left"></i>
+                                </button>
+                                <span id="current-week">Week 1</span>
+                                <button class="btn-sm" id="next-week">
+                                    <i class="fas fa-chevron-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="weeklyChart"></canvas>
+                        </div>
+                        <div class="weekly-stats" id="weekly-stats">
+                            <div class="weekly-stat">
+                                <span class="stat-label">Week P&L</span>
+                                <span class="stat-value">$0.00</span>
+                    </div>
+                            <div class="weekly-stat">
+                                <span class="stat-label">Best Day</span>
+                                <span class="stat-value">-</span>
+                            </div>
+                            <div class="weekly-stat">
+                                <span class="stat-label">Worst Day</span>
+                                <span class="stat-value">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Real-time Insights -->
+                    <div class="analytics-card insights-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-lightbulb"></i> Real-time Insights</h3>
+                            <div class="insight-controls">
+                                <button class="btn-sm" id="refresh-insights">
+                                    <i class="fas fa-sync-alt"></i>
+                                </button>
+                                <button class="btn-sm" id="insight-settings">
+                                    <i class="fas fa-cog"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="insights-container" id="analytics-insights-container">
+                            <div class="insight-item">
+                                <i class="fas fa-info-circle"></i>
+                                <p>Loading insights...</p>
+                            </div>
+                        </div>
+                        <div class="insight-actions">
+                            <button class="btn-secondary" id="optimize-spending-btn">
+                                <i class="fas fa-cogs"></i> Optimize Spending
+                            </button>
+                            <button class="btn-secondary" id="budget-adjustment-btn">
+                                <i class="fas fa-adjust"></i> Adjust Budget
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- P&L Timeline -->
+                <div class="pl-timeline" id="pl-timeline">
+                    <h3><i class="fas fa-history"></i> P&L Timeline</h3>
+                    <div class="timeline-container" id="pl-timeline-container">
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-content">
+                                <h4>Today</h4>
+                                <p>Loading today's P&L...</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-content">
+                                <h4>This Week</h4>
+                                <p>Weekly analysis in progress...</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-content">
+                                <h4>This Month</h4>
+                                <p>Monthly summary loading...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Bill Reminders Section -->
+            <section id="bills" class="content-section">
+                <div class="section-header">
+                    <h2>Bill Reminders</h2>
+                    <button class="btn-primary" id="add-bill-btn">
+                        <i class="fas fa-plus"></i> Add Bill Reminder
+                    </button>
+                </div>
+                <div class="bills-overview">
+                    <div class="bills-stats" id="bills-stats"></div>
+                    <div class="upcoming-bills" id="upcoming-bills"></div>
+                    <div class="recurring-transactions" id="recurring-transactions"></div>
+                </div>
+            </section>
+
+            <!-- Savings Challenges Section -->
+            <section id="challenges" class="content-section">
+                <div class="section-header">
+                    <h2>Savings Challenges</h2>
+                    <button class="btn-primary" id="create-challenge-btn">
+                        <i class="fas fa-plus"></i> Start Challenge
+                    </button>
+                </div>
+                <div class="challenges-grid">
+                    <div class="challenge-templates">
+                        <h3>Popular Challenges</h3>
+                        <div id="challenge-templates"></div>
+                    </div>
+                    <div class="active-challenges">
+                        <h3>Your Active Challenges</h3>
+                        <div id="active-challenges"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Reports Section -->
+            <section id="reports" class="content-section">
+                <div class="section-header">
+                    <h2>Financial Reports</h2>
+                    <div class="report-controls">
+                        <button class="btn-primary" id="generate-report-btn">
+                            <i class="fas fa-file-pdf"></i> Generate Report
+                        </button>
+                        <button class="btn-primary" id="import-data-btn">
+                            <i class="fas fa-upload"></i> Import Data
+                        </button>
+                    </div>
+                </div>
+                <div class="reports-grid" id="reports-grid"></div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <div id="transaction-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Add Transaction</h2>
+            <form id="transaction-form">
+                <div class="form-group">
+                    <label for="transaction-type">Type</label>
+                    <select id="transaction-type" required>
+                        <option value="expense">Expense</option>
+                        <option value="income">Income</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="transaction-amount">Amount</label>
+                    <input type="number" id="transaction-amount" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label for="transaction-category">Category</label>
+                    <select id="transaction-category" required>
+                        <option value="food">Food & Dining</option>
+                        <option value="transport">Transportation</option>
+                        <option value="shopping">Shopping</option>
+                        <option value="bills">Bills & Utilities</option>
+                        <option value="entertainment">Entertainment</option>
+                        <option value="income">Income</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="transaction-description">Description</label>
+                    <input type="text" id="transaction-description" required>
+                </div>
+                <div class="form-group">
+                    <label for="transaction-date">Date</label>
+                    <input type="date" id="transaction-date" required>
+                </div>
+                <button type="submit" class="btn-primary">Add Transaction</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Investment Modal -->
+    <div id="investment-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Add Investment</h2>
+            <form id="investment-form">
+                <div class="form-group">
+                    <label for="investment-name">Investment Name</label>
+                    <input type="text" id="investment-name" placeholder="e.g., Apple Inc. (AAPL)" required>
+                </div>
+                <div class="form-group">
+                    <label for="investment-type">Investment Type</label>
+                    <select id="investment-type" required>
+                        <option value="stocks">Stocks</option>
+                        <option value="bonds">Bonds</option>
+                        <option value="etf">ETF</option>
+                        <option value="mutual-fund">Mutual Fund</option>
+                        <option value="crypto">Cryptocurrency</option>
+                        <option value="real-estate">Real Estate</option>
+                        <option value="commodities">Commodities</option>
+                        <option value="savings-account">Savings Account</option>
+                        <option value="fixed-deposit">Fixed Deposit</option>
+                        <option value="recurring-deposit">Recurring Deposit</option>
+                        <option value="ppf">Public Provident Fund (PPF)</option>
+                        <option value="nps">National Pension System (NPS)</option>
+                        <option value="sukanya-samriddhi">Sukanya Samriddhi Yojana</option>
+                        <option value="gold-savings">Gold Savings</option>
+                        <option value="post-office">Post Office Schemes</option>
+                        <option value="ulip">Unit Linked Insurance Plan (ULIP)</option>
+                        <option value="endowment">Endowment Plans</option>
+                        <option value="money-market">Money Market Funds</option>
+                        <option value="liquid-funds">Liquid Funds</option>
+                        <option value="debt-funds">Debt Funds</option>
+                        <option value="hybrid-funds">Hybrid Funds</option>
+                        <option value="index-funds">Index Funds</option>
+                        <option value="sectoral-funds">Sectoral Funds</option>
+                        <option value="international-funds">International Funds</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="investment-amount">Initial Investment</label>
+                    <input type="number" id="investment-amount" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label for="investment-current-value">Current Value</label>
+                    <input type="number" id="investment-current-value" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label for="investment-date">Purchase Date</label>
+                    <input type="date" id="investment-date" required>
+                </div>
+                <div class="form-group">
+                    <label for="investment-notes">Notes (Optional)</label>
+                    <textarea id="investment-notes" rows="3" placeholder="Additional notes about this investment..."></textarea>
+                </div>
+                <button type="submit" class="btn-primary">Add Investment</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Budget Modal -->
+    <div id="budget-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Create Budget</h2>
+            <form id="budget-form">
+                <div class="form-group">
+                    <label for="budget-category">Category</label>
+                    <select id="budget-category" required>
+                        <option value="food">Food & Dining</option>
+                        <option value="transport">Transportation</option>
+                        <option value="shopping">Shopping</option>
+                        <option value="bills">Bills & Utilities</option>
+                        <option value="entertainment">Entertainment</option>
+                        <option value="healthcare">Healthcare</option>
+                        <option value="education">Education</option>
+                        <option value="savings">Savings Goal</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="budget-limit">Monthly Budget Limit</label>
+                    <input type="number" id="budget-limit" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label for="budget-period">Budget Period</label>
+                    <select id="budget-period" required>
+                        <option value="monthly">Monthly</option>
+                        <option value="weekly">Weekly</option>
+                        <option value="yearly">Yearly</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="budget-alert">Alert Threshold (%)</label>
+                    <input type="number" id="budget-alert" min="50" max="100" value="80" required>
+                    <small>Get notified when you reach this percentage of your budget</small>
+                </div>
+                <button type="submit" class="btn-primary">Create Budget</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Financial Goal Modal -->
+    <div id="goal-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Set Financial Goal</h2>
+            <form id="goal-form">
+                <div class="form-group">
+                    <label for="goal-name">Goal Name</label>
+                    <input type="text" id="goal-name" placeholder="e.g., Emergency Fund, Vacation, New Car" required>
+                </div>
+                <div class="form-group">
+                    <label for="goal-target">Target Amount</label>
+                    <input type="number" id="goal-target" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label for="goal-current">Current Amount</label>
+                    <input type="number" id="goal-current" step="0.01" value="0" required>
+                </div>
+                <div class="form-group">
+                    <label for="goal-deadline">Target Date</label>
+                    <input type="date" id="goal-deadline" required>
+                </div>
+                <div class="form-group">
+                    <label for="goal-priority">Priority</label>
+                    <select id="goal-priority" required>
+                        <option value="high">High</option>
+                        <option value="medium">Medium</option>
+                        <option value="low">Low</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-primary">Create Goal</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Bill Reminder Modal -->
+    <div id="bill-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Add Bill Reminder</h2>
+            <form id="bill-form">
+                <div class="form-group">
+                    <label for="bill-name">Bill Name</label>
+                    <input type="text" id="bill-name" placeholder="e.g., Electricity, Internet, Rent" required>
+                </div>
+                <div class="form-group">
+                    <label for="bill-amount">Amount</label>
+                    <input type="number" id="bill-amount" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label for="bill-due-date">Due Date</label>
+                    <input type="date" id="bill-due-date" required>
+                </div>
+                <div class="form-group">
+                    <label for="bill-frequency">Frequency</label>
+                    <select id="bill-frequency" required>
+                        <option value="monthly">Monthly</option>
+                        <option value="quarterly">Quarterly</option>
+                        <option value="yearly">Yearly</option>
+                        <option value="weekly">Weekly</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="bill-category">Category</label>
+                    <select id="bill-category" required>
+                        <option value="bills">Bills & Utilities</option>
+                        <option value="transport">Transportation</option>
+                        <option value="healthcare">Healthcare</option>
+                        <option value="education">Education</option>
+                        <option value="insurance">Insurance</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="bill-reminder-days">Remind me (days before)</label>
+                    <input type="number" id="bill-reminder-days" value="3" min="1" max="30" required>
+                </div>
+                <button type="submit" class="btn-primary">Add Bill Reminder</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Challenge Modal -->
+    <div id="challenge-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Start Savings Challenge</h2>
+            <form id="challenge-form">
+                <div class="form-group">
+                    <label for="challenge-type">Challenge Type</label>
+                    <select id="challenge-type" required>
+                        <option value="52-week">52-Week Challenge</option>
+                        <option value="365-day">365-Day Penny Challenge</option>
+                        <option value="no-spend">30-Day No-Spend Challenge</option>
+                        <option value="custom">Custom Challenge</option>
+                    </select>
+                </div>
+                <div class="form-group" id="custom-challenge-group" style="display: none;">
+                    <label for="challenge-name">Challenge Name</label>
+                    <input type="text" id="challenge-name" placeholder="e.g., Save for Vacation">
+                </div>
+                <div class="form-group" id="custom-target-group" style="display: none;">
+                    <label for="challenge-target">Target Amount</label>
+                    <input type="number" id="challenge-target" step="0.01">
+                </div>
+                <div class="form-group" id="custom-duration-group" style="display: none;">
+                    <label for="challenge-duration">Duration (days)</label>
+                    <input type="number" id="challenge-duration" min="1">
+                </div>
+                <div class="challenge-preview" id="challenge-preview"></div>
+                <button type="submit" class="btn-primary">Start Challenge</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Import Data Modal -->
+    <div id="import-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Import Financial Data</h2>
+            <div class="import-options">
+                <div class="import-option">
+                    <h3><i class="fas fa-file-csv"></i> CSV File</h3>
+                    <p>Import transactions from a CSV file</p>
+                    <input type="file" id="csv-file" accept=".csv" style="display: none;">
+                    <button class="btn-primary" onclick="document.getElementById('csv-file').click()">
+                        <i class="fas fa-upload"></i> Choose CSV File
+                    </button>
+                </div>
+                <div class="import-option">
+                    <h3><i class="fas fa-code"></i> JSON Data</h3>
+                    <p>Import from exported JSON backup</p>
+                    <input type="file" id="json-file" accept=".json" style="display: none;">
+                    <button class="btn-primary" onclick="document.getElementById('json-file').click()">
+                        <i class="fas fa-upload"></i> Choose JSON File
+                    </button>
+                </div>
+            </div>
+            <div class="import-preview" id="import-preview" style="display: none;">
+                <h4>Preview</h4>
+                <div id="import-data-preview"></div>
+                <button class="btn-primary" id="confirm-import-btn">
+                    <i class="fas fa-check"></i> Confirm Import
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI Chatbot Modal -->
+    <div id="ai-chatbot-modal" class="ai-chatbot-modal">
+        <div class="ai-chatbot-container">
+            <div class="ai-chatbot-header">
+                <div class="ai-chatbot-title">
+                    <i class="fas fa-robot"></i>
+                    <span>FinanceAI Assistant</span>
+                </div>
+                <div class="ai-chatbot-controls">
+                    <button class="ai-status-btn" id="ai-status-btn">
+                        <i class="fas fa-circle"></i>
+                        <span>Online</span>
+                    </button>
+                    <button class="ai-menu-btn" id="ai-menu-btn">
+                        <i class="fas fa-ellipsis-v"></i>
+                    </button>
+                    <button class="ai-close-btn" id="ai-close-chatbot">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- AI Chatbot Menu -->
+            <div class="ai-chatbot-menu" id="ai-chatbot-menu">
+                <div class="menu-header">
+                    <h4><i class="fas fa-cog"></i> Chat Options</h4>
+                </div>
+                <div class="menu-actions">
+                    <button class="menu-action-btn" id="new-chat-btn">
+                        <i class="fas fa-plus"></i>
+                        <span>New Chat</span>
+                    </button>
+                    <button class="menu-action-btn" id="chat-history-btn">
+                        <i class="fas fa-history"></i>
+                        <span>Chat History</span>
+                    </button>
+                    <button class="menu-action-btn" id="export-chat-btn">
+                        <i class="fas fa-download"></i>
+                        <span>Export Chat</span>
+                    </button>
+                    <button class="menu-action-btn" id="clear-chat-btn">
+                        <i class="fas fa-trash"></i>
+                        <span>Clear Chat</span>
+                    </button>
+                    <button class="menu-action-btn" id="ai-settings-btn">
+                        <i class="fas fa-sliders-h"></i>
+                        <span>AI Settings</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Chat History Modal -->
+            <div class="chat-history-modal" id="chat-history-modal">
+                <div class="history-header">
+                    <h4><i class="fas fa-history"></i> Chat History</h4>
+                    <button class="close-history-btn" id="close-history-btn">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="history-list" id="history-list">
+                    <!-- Chat history items will appear here -->
+                </div>
+            </div>
+            
+            <div class="ai-chatbot-body">
+                <div class="ai-welcome-message">
+                    <div class="ai-avatar">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="ai-message">
+                        <h4>Hello! I'm your FinanceAI Assistant</h4>
+                        <p>I can help you with:</p>
+                        <ul>
+                            <li>📊 Real-time profit/loss analysis</li>
+                            <li>💰 Investment advice</li>
+                            <li>📈 Market insights</li>
+                            <li>💡 Financial planning tips</li>
+                            <li>🤖 General conversation</li>
+                        </ul>
+                        <p>How can I assist you today?</p>
+                    </div>
+                </div>
+                
+                <div class="ai-chat-messages" id="ai-chat-messages">
+                    <!-- Chat messages will appear here -->
+                </div>
+                
+                <div class="ai-quick-actions">
+                    <button class="quick-action-btn" data-action="profit-loss">
+                        <i class="fas fa-chart-line"></i>
+                        P&L Analysis
+                    </button>
+                    <button class="quick-action-btn" data-action="investment-advice">
+                        <i class="fas fa-coins"></i>
+                        Investment Tips
+                    </button>
+                    <button class="quick-action-btn" data-action="market-insights">
+                        <i class="fas fa-chart-bar"></i>
+                        Market Insights
+                    </button>
+                    <button class="quick-action-btn" data-action="budget-help">
+                        <i class="fas fa-wallet"></i>
+                        Budget Help
+                    </button>
+                </div>
+            </div>
+            
+            <div class="ai-chatbot-footer">
+                <div class="ai-input-container">
+                    <input type="text" id="ai-chat-input" placeholder="Ask me anything about finance..." maxlength="500">
+                    <button class="ai-send-btn" id="ai-send-btn">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+                <div class="ai-typing-indicator" id="ai-typing-indicator">
+                    <span>AI is typing</span>
+                    <div class="typing-dots">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI Chatbot Toggle Button -->
+    <div class="ai-chatbot-toggle" id="ai-chatbot-toggle">
+        <i class="fas fa-comments"></i>
+        <span class="ai-notification-dot" id="ai-notification-dot"></span>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
